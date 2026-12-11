@@ -1,0 +1,73 @@
+services:
+  - type: web
+    name: triageiq
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --workers 2 --threads 4 --timeout 30 app:app
+    healthCheckPath: /
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: DASHBOARD_PASSCODE
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DATABASE
+        value: triageiq
+      - key: GROK_API_KEY
+        sync: false
+      - key: GROK_MODEL
+        value: grok-4.7
+      - key: AI_PROVIDER
+        value: grok
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4.1-mini
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: SMTP_USE_TLS
+        value: "true"
+      - key: AGENT_EMAIL
+        sync: false
+      - key: AGENT_WHATSAPP
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_WHATSAPP_FROM
+        sync: false
+      - key: AUTO_RESOLVE_ENABLED
+        value: "false"
+      - key: AUTO_RESOLVE_CONFIDENCE
+        value: "0.92"
+      - key: AUTO_RESOLVE_CATEGORIES
+        value: "How-to,Access and Licence"
+      - key: AUTO_REPLY_ENABLED
+        value: "false"
+      - key: AUTO_REPLY_MIN_CONFIDENCE
+        value: "0.85"
+      - key: TEAM_NOTIFY_WEBHOOKS
+        value: "{}"
+      - key: INCIDENT_NOTIFY_WEBHOOK
+        sync: false
+      - key: DIGEST_EMAIL
+        sync: false
+      - key: TZ_NAME
+        value: Asia/Singapore
+      - key: MONGODB_RATE_LIMIT_ENABLED
+        value: "false"

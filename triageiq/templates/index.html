@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Submit and automatically triage a support ticket.">
+    <title>TriageIQ — Support Ticket Triage</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <nav class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">T</span>
+        <span>TriageIQ</span>
+      </a>
+      <a class="nav-link" href="/dashboard">Agent dashboard <span aria-hidden="true">→</span></a>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <span class="eyebrow"><span class="online-dot"></span> AI-powered ticket triage</span>
+        <h1>Support that acts<br>in seconds.</h1>
+        <p>Tell us what happened. Your ticket is classified and routed to the right team with a draft reply ready.</p>
+        <div class="feature-list" aria-label="Features">
+          <span>Fast triage</span><span>Clear priority</span><span>Human-approved replies</span>
+        </div>
+      </section>
+
+      <section class="card form-card" aria-labelledby="form-title">
+        <div class="card-heading">
+          <h2 id="form-title">Submit a support ticket</h2>
+          <p>Required fields are marked with an asterisk.</p>
+        </div>
+        <form id="ticket-form" novalidate>
+          <div class="honeypot" aria-hidden="true">
+            <label for="_hp">Leave this field empty</label>
+            <input id="_hp" name="_hp" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <label for="client_name">Your name <span>*</span></label>
+          <input id="client_name" name="client_name" type="text" maxlength="120" autocomplete="name" required>
+          <p class="field-error" data-error="client_name"></p>
+
+          <label for="client_email">Email address <span>*</span></label>
+          <input id="client_email" name="client_email" type="email" maxlength="254" autocomplete="email" required>
+          <p class="field-error" data-error="client_email"></p>
+
+          <label for="client_phone">WhatsApp number <span class="muted">(optional, international format)</span></label>
+          <input id="client_phone" name="client_phone" type="tel" maxlength="16" autocomplete="tel" placeholder="+14155550123">
+          <p class="field-error" data-error="client_phone"></p>
+          <label class="check-label"><input id="whatsapp_opt_in" name="whatsapp_opt_in" type="checkbox"> I agree to receive support updates on WhatsApp.</label>
+          <p class="field-error" data-error="whatsapp_opt_in"></p>
+
+          <label for="outlet">Outlet / location</label>
+          <input id="outlet" name="outlet" type="text" maxlength="200" placeholder="e.g. Orchard outlet">
+          <p class="field-error" data-error="outlet"></p>
+
+          <div class="label-row">
+            <label for="message">Describe your issue <span>*</span></label>
+            <span id="char-count" class="muted small">0 / 2000</span>
+          </div>
+          <textarea id="message" name="message" rows="5" maxlength="2000" required placeholder="What happened, which product is affected, and how urgent is it?"></textarea>
+          <p class="field-error" data-error="message"></p>
+
+          <p id="form-error" class="notice notice-error" role="alert" hidden></p>
+          <button id="submit-ticket" class="button button-primary button-wide" type="submit">Submit ticket</button>
+        </form>
+
+        <section id="ticket-result" class="result-box" aria-live="polite" hidden>
+          <div class="result-title"><span class="success-mark">✓</span><div><h3>Ticket submitted</h3><p>Reference: <code id="result-id"></code></p></div></div>
+          <div class="result-grid">
+            <div><span>Status</span><strong id="result-status"></strong></div>
+            <div><span>Priority</span><strong id="result-priority"></strong></div>
+          </div>
+          <p id="result-flag" class="notice notice-warning" hidden>This ticket needs a support agent to review it.</p>
+          <p id="result-message" class="muted">Our support team will review your ticket and get back to you.</p>
+          <button id="new-ticket" class="button button-secondary" type="button">Submit another ticket</button>
+        </section>
+      </section>
+    </main>
+    <footer>© 2026 TriageIQ</footer>
+  </body>
+</html>

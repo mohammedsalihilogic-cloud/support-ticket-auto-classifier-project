@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agent sign in — TriageIQ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body class="login-page">
+    <main class="card login-card">
+      <a class="brand login-brand" href="/"><span class="brand-mark">T</span><span>TriageIQ</span></a>
+      <h1>Agent dashboard</h1>
+      <p class="muted">Sign in with your dashboard passcode.</p>
+      <form id="login-form">
+        <label for="passcode">Dashboard passcode</label>
+        <input id="passcode" name="passcode" type="password" required autocomplete="current-password" autofocus>
+        <p id="login-error" class="notice notice-error" role="alert" hidden></p>
+        <button id="login-button" class="button button-primary button-wide" type="submit">Sign in</button>
+      </form>
+      <a class="back-link" href="/">← Back to ticket form</a>
+    </main>
+  </body>
+</html>

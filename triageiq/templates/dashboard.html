@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agent dashboard — TriageIQ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body class="dashboard-page">
+    <nav class="topbar dashboard-nav">
+      <a class="brand" href="/"><span class="brand-mark">T</span><span>TriageIQ</span></a>
+      <div class="nav-actions">
+        <span id="dashboard-count" class="muted small"></span>
+        <button id="refresh-tickets" class="button button-secondary button-small" type="button">Refresh</button>
+        <button id="logout" class="button button-quiet button-small" type="button">Sign out</button>
+      </div>
+    </nav>
+    <main class="dashboard-layout">
+      <section class="ticket-list-panel">
+        <div class="dashboard-heading">
+          <div><p class="eyebrow-text">SERVICE DESK</p><h1>Support tickets</h1></div>
+          <div id="dashboard-stats" class="stats-row"></div>
+        </div>
+        <section class="card insights-panel">
+          <div>
+            <h2>Daily digest</h2>
+            <p id="daily-digest" class="muted small">Loading latest digest…</p>
+          </div>
+          <div>
+            <h2>AI agreement</h2>
+            <p id="accuracy-metrics" class="muted small">Loading reviewed-ticket metrics…</p>
+          </div>
+        </section>
+        <div id="radar-list" class="radar-list"></div>
+        <div class="filter-bar">
+          <label class="sr-only" for="filter-status">Status</label>
+          <select id="filter-status"><option value="">All statuses</option><option>NEW</option><option>TRIAGED</option><option>REPLIED</option><option>RESOLVED</option></select>
+          <label class="sr-only" for="filter-priority">Priority</label>
+          <select id="filter-priority"><option value="">All priorities</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select>
+          <label class="sr-only" for="filter-team">Team</label>
+          <select id="filter-team"><option value="">All teams</option></select>
+          <label class="sr-only" for="filter-product">Product</label>
+          <select id="filter-product"><option value="">All products</option></select>
+          <button id="clear-filters" class="button button-quiet button-small" type="button">Clear</button>
+        </div>
+        <p id="dashboard-error" class="notice notice-error" role="alert" hidden></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Priority</th><th>Status</th><th>Client / outlet</th><th>Product</th><th>Team</th><th>Submitted</th></tr></thead>
+            <tbody id="ticket-rows"></tbody>
+          </table>
+          <p id="empty-tickets" class="empty-state" hidden>No tickets found for these filters.</p>
+        </div>
+        <div class="pagination">
+          <button id="previous-page" class="button button-secondary button-small" type="button">← Previous</button>
+          <span id="page-label" class="muted small"></span>
+          <button id="next-page" class="button button-secondary button-small" type="button">Next →</button>
+        </div>
+      </section>
+      <aside id="ticket-detail" class="card detail-card">
+        <div id="detail-empty" class="detail-empty">Select a ticket to review.</div>
+        <div id="detail-content" hidden></div>
+      </aside>
+    </main>
+  </body>
+</html>

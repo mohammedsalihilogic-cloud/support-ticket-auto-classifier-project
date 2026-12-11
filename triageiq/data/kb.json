@@ -1,0 +1,72 @@
+[
+  {
+    "id": "KB-01",
+    "title": "POS terminal unresponsive or frozen",
+    "product": ["Restaurant POS", "AI POS / Retail POS"],
+    "category": "Software Bug",
+    "steps": "1. Force-close the POS app by holding the power button for 10 seconds.\n2. Restart the terminal.\n3. Reopen the POS app and log in.\n4. If the issue persists, clear the app cache: Settings → Apps → POS → Clear Cache.\n5. Contact Hardware and Field team if the screen remains unresponsive after a restart."
+  },
+  {
+    "id": "KB-02",
+    "title": "Receipt printer not printing",
+    "product": ["Restaurant POS", "AI POS / Retail POS"],
+    "category": "Hardware Fault",
+    "steps": "1. Check that the printer is powered on (green LED).\n2. Verify the USB or network cable is firmly connected.\n3. Open the printer cover and confirm paper is loaded correctly and not jammed.\n4. Restart the printer.\n5. On the POS, go to Settings → Printers → Test Print.\n6. If the test print fails, reinstall the printer driver or contact Hardware and Field."
+  },
+  {
+    "id": "KB-03",
+    "title": "Receipt printer offline / network not found",
+    "product": ["Restaurant POS", "AI POS / Retail POS"],
+    "category": "Hardware Fault",
+    "steps": "1. Check the printer's IP address (print a self-test page by holding the feed button on power-up).\n2. Confirm the POS network settings show the correct printer IP.\n3. Ping the printer IP from the POS terminal to confirm connectivity.\n4. Restart both the printer and the router.\n5. Reassign the IP if necessary from the router's DHCP settings."
+  },
+  {
+    "id": "KB-04",
+    "title": "Data sync failed after update",
+    "product": ["Restaurant POS", "AI POS / Retail POS", "ERP / CRM / CMS"],
+    "category": "Software Bug",
+    "steps": "1. Check the network connection — open a browser and confirm internet access.\n2. In the POS app, go to Settings → Sync → Force Sync.\n3. If the sync fails with an error code, note the code and restart the app.\n4. Clear app cache: Settings → Apps → POS → Clear Cache, then try sync again.\n5. If multiple outlets are affected, raise with POS Support as a possible platform incident."
+  },
+  {
+    "id": "KB-05",
+    "title": "Payment terminal not responding / card payments failing",
+    "product": ["Restaurant POS", "AI POS / Retail POS"],
+    "category": "Payments",
+    "steps": "1. Restart the payment terminal.\n2. Confirm the terminal is connected to the same network as the POS.\n3. Run a test transaction with a known-good card.\n4. Check that the payment gateway credentials in POS Settings → Payments are correct.\n5. If declined errors persist, contact the payment gateway provider directly and notify the Accounts team."
+  },
+  {
+    "id": "KB-06",
+    "title": "Network / internet connection lost",
+    "product": ["Networking", "Restaurant POS", "AI POS / Retail POS"],
+    "category": "Connectivity",
+    "steps": "1. Restart the router and switch (unplug, wait 30 seconds, plug back in).\n2. Check all ethernet cables are seated firmly.\n3. Confirm the ISP line is active — connect a laptop directly to the router and test.\n4. If using Wi-Fi, move the device closer to the access point or use a wired connection temporarily.\n5. If the outage continues, contact Network and Security for on-site support."
+  },
+  {
+    "id": "KB-07",
+    "title": "How to add or edit a menu item",
+    "product": ["Restaurant POS"],
+    "category": "How-to",
+    "steps": "1. Log in to the Restaurant POS admin portal.\n2. Navigate to Menu Management → Items.\n3. Click Add Item (or click an existing item to edit).\n4. Fill in the name, price, category, and image, then click Save.\n5. The change syncs to all POS terminals within 1–2 minutes.\n6. For bulk imports, use the CSV upload option under Menu Management → Import."
+  },
+  {
+    "id": "KB-08",
+    "title": "CCTV camera offline or no image",
+    "product": ["CCTV"],
+    "category": "Hardware Fault",
+    "steps": "1. Check that the camera power cable or PoE switch port is active.\n2. Confirm the camera's IP address is reachable by pinging it from the NVR or a local PC.\n3. Restart the camera from the NVR management console.\n4. Check for loose BNC or RJ-45 connector at the camera end.\n5. If the camera is still offline, escalate to Network and Security for an on-site inspection."
+  },
+  {
+    "id": "KB-09",
+    "title": "ERP / CRM login or access issue",
+    "product": ["ERP / CRM / CMS"],
+    "category": "Access and Licence",
+    "steps": "1. Confirm the user is using the correct email and password.\n2. Try the Forgot Password link to reset the password.\n3. Check with your company admin that the user account is active and not locked.\n4. Clear browser cookies and cache, then try in an incognito window.\n5. If access is still denied, the company admin should contact accounts support team with the user email and company name."
+  },
+  {
+    "id": "KB-10",
+    "title": "Incorrect or unexpected invoice amount",
+    "product": ["ERP / CRM / CMS", "Restaurant POS", "AI POS / Retail POS"],
+    "category": "Billing",
+    "steps": "1. Log in to the billing portal and download the invoice PDF.\n2. Cross-check the line items against your subscription plan and usage.\n3. Note the invoice number, the disputed amount, and the expected amount.\n4. Email the Accounts team with these details — do not adjust or delete the invoice yourself.\n5. Accounts will review and issue a correction note within 2 working days if warranted."
+  }
+]
